@@ -1,68 +1,114 @@
-# Mayank Wadhwani — Stand-up Comedy Website
+# Mr. Hahakaar — Media Kit Revamp
 
-A responsive, static website that can be hosted for free on Netlify through GitHub. No build step or framework is required.
+This is a static, deployable website package for Mayank Wadhwani / Mr. Hahakaar. It is built from the existing media-kit site and keeps the original brand assets, collaborator credits, photo gallery, performance-video library link, enquiry form, manager WhatsApp and social profile links.
 
-## Files
-- `index.html` — page content and sections
-- `styles.css` — styling, responsive layout, transitions and fire cursor
-- `script.js` — mobile menu, gallery filters/lightbox, WhatsApp enquiry form and cursor effects
-- `assets/images/` — image assets and replaceable gallery placeholders
-- `assets/videos/` — add performance videos here
+## What's changed
 
-## Before publishing: add Mayank's real media
-The gallery currently uses clearly labelled SVG placeholders; they are not real photos. Replace them with actual photos from Mayank's media kit.
+- Full-screen photographic opening screen with oversized name, tagline and playful sticker details.
+- New **Tour** chapter for the first-ever India tour, **Baap Baap Hota Hai**, with a dedicated **Udaipur SOLD OUT** highlight.
+- New **Features** chapter for newspaper clippings and Instagram articles/features.
+- Existing sections retained: The comic, Watch, What he does, Stage credits / Shared the Stage, The proof photo gallery, and Booking.
+- Top navigation now includes Tour, Features, The comic, What he does, Stage credits, The proof and Booking.
+- Instagram and YouTube profile URLs are unchanged.
+- Responsive mobile navigation, gallery filters, lightbox, dynamic collaborator cards and WhatsApp enquiry form.
 
-### Replace gallery photos
-1. Copy the real photos into `assets/images/`, for example `mayank-stage-01.jpg`.
-2. In `index.html`, find each `gallery-card` and change both the `<img src="...">` and `data-image="..."` to the new filename.
-3. Update each image's `alt` and `data-caption` text.
-4. You can duplicate a `gallery-card` block to add more photos. Use `data-category="stage"`, `"behind"`, or `"events"` to make the filters work.
+## Important: media still needed
 
-### Add the main performance video
-1. Copy an MP4 file into `assets/videos/`, for example `mayank-showreel.mp4`.
-2. In `index.html`, find the `<video>` element and update the `<source src="...">` to `assets/videos/mayank-showreel.mp4`.
-3. Optional: replace `assets/images/video-poster.svg` with a real poster image by changing the `poster` path.
-4. Large video files can make a static site slow. For large clips, consider hosting video on a service that supports embedding and use its supported embed/player.
+The Tour and Features areas are designed and ready, but the actual India-tour videos/photos and press material were not included with the request. The package therefore contains clearly marked drop-in slots rather than pretending generic assets are tour footage or press clippings. The Udaipur SOLD OUT highlight uses the existing `mayank-sold-out-room.jpg` image already in the media kit.
 
-## Contact details already configured
-- Business email: `business.mayankwadhwani@gmail.com`
-- WhatsApp manager contact: `+91 80790 28032`
-- The contact form prepares a message in WhatsApp. The visitor must press Send in WhatsApp to submit it.
-- Manager WhatsApp is configured as `+91 80790 28032` in `script.js` and `index.html`. Instagram and YouTube links are included in the header/footer.
+### Add tour photos
 
-## Test locally
-Open `index.html` in a browser. For a more accurate local preview, use VS Code's Live Server extension.
+1. Copy the photographs into `assets/images/tour/`.
+2. Open `tour-media.json`.
+3. Add one object per photo in the `photos` array:
 
-## Publish with GitHub + Netlify
-1. Create/sign in to GitHub and create a new repository, e.g. `mayank-wadhwani-website`.
-2. Upload the contents of this folder to the repository root. Ensure `index.html`, `styles.css`, and `script.js` are at the root, not inside another nested folder.
-3. Sign in to Netlify and choose **Add new site → Import an existing project**.
-4. Connect GitHub, select your repository, and configure:
-   - Build command: leave blank
-   - Publish directory: `.`
-5. Deploy. Netlify will provide a temporary `*.netlify.app` URL.
-6. Every time you push updates to the connected GitHub repository, Netlify will redeploy automatically.
+```json
+{
+  "src": "assets/images/tour/udaipur-crowd.jpg",
+  "label": "UDAIPUR · SOLD OUT NIGHT",
+  "caption": "The Udaipur show was sold out.",
+  "alt": "Mayank Wadhwani performing at the sold-out Udaipur show"
+}
+```
 
-## Notes
-- No backend or secrets are required for this version.
-- The Google Fonts stylesheet needs an internet connection; fallback fonts are included.
-- The fire cursor is automatically disabled on touch devices and when reduced motion is enabled.
-- Review all text and media against the official media kit before publishing.
+### Add tour videos
 
-## Add photos yourself (Shared the Stage admin)
+For MP4 files, place them in `assets/videos/tour/` and add:
 
-The site now reads the collaborator gallery from `collabs.json`. To add a new photo without editing HTML:
+```json
+{
+  "title": "Udaipur crowd moment",
+  "caption": "BAAP BAAP HOTA HAI · INDIA TOUR",
+  "src": "assets/videos/tour/udaipur-crowd.mp4",
+  "poster": "assets/images/tour/udaipur-crowd-poster.jpg"
+}
+```
 
-1. Deploy the updated website folder to your GitHub repository and wait for Cloudflare Pages to finish deploying.
-2. Open `https://YOUR-SITE-URL/admin.html` on your own computer.
-3. Create a GitHub **fine-grained personal access token** at GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens. Limit it to only this website repository and grant **Contents: Read and write**. Do not paste the token into chat or commit it to any file.
-4. In the admin page, enter the repository as `OWNER/REPOSITORY`, the production branch (usually `main`), and the token.
-5. Choose a JPG, PNG, or WebP image under 8 MB, enter a caption and optional accessibility description, then click **Upload & publish to gallery**.
-6. The page uploads the image to `assets/images/collabs/`, appends the new item to `collabs.json`, and commits both to GitHub. Cloudflare Pages should redeploy automatically.
+For YouTube or Vimeo, provide an **embed URL** rather than a normal watch-page URL:
 
-### Security notes
+```json
+{
+  "title": "Tour recap",
+  "caption": "BAAP BAAP HOTA HAI · INDIA TOUR",
+  "embedUrl": "https://www.youtube.com/embed/VIDEO_ID"
+}
+```
 
-- `admin.html` is not linked in the public navigation, but its URL is not secret. The admin page does not store the token; it uses the token in memory only while the page is open.
-- Use this on your own trusted device. Create a token limited to this one repository, revoke it when no longer needed, and never use a broad classic token.
-- Anyone who obtains the token while it is in use could make repository changes. For a higher-security workflow, put the admin route behind an authentication/access layer or use a dedicated authenticated backend.
-- If the photo upload succeeds but updating `collabs.json` fails, check the repository before retrying so you do not create duplicate image files.
+### Add newspaper clippings
+
+1. Put the clipping image in `assets/images/press/`.
+2. Add the clipping to the `newspaper` array in `features.json`:
+
+```json
+{
+  "image": "assets/images/press/publication-clipping.jpg",
+  "publication": "Publication name",
+  "headline": "Exact headline from the clipping",
+  "date": "DD Month YYYY",
+  "alt": "Newspaper feature about Mayank Wadhwani"
+}
+```
+
+### Add Instagram features
+
+1. Put the cover/screenshot in `assets/images/instagram-features/`.
+2. Add an object to the `instagram` array in `features.json`:
+
+```json
+{
+  "image": "assets/images/instagram-features/feature-cover.jpg",
+  "account": "@publication_or_page",
+  "title": "Feature headline or short description",
+  "url": "https://www.instagram.com/p/ORIGINAL_POST_ID/",
+  "alt": "Instagram feature post about Mayank Wadhwani"
+}
+```
+
+Use original post URLs. The site opens Instagram features in a new tab.
+
+## Existing links retained
+
+- Instagram: https://www.instagram.com/mr.hahakaar/
+- YouTube: https://www.youtube.com/@Mayank_Wadhwani
+- Business email: business.mayankwadhwani@gmail.com
+- Manager WhatsApp: +91 80790 28032
+- Existing performance-video library: Google Drive folder link from the previous site.
+
+## Preview locally
+
+Open `index.html` in a browser. For the best test, use a local static server (for example, VS Code Live Server), since the Tour, Features and Shared the Stage sections load their JSON data using `fetch()`.
+
+## Deploy to Cloudflare Pages
+
+Upload the **contents of this folder** to the connected GitHub repository root. Keep `index.html`, `styles.css`, `script.js`, `collabs.json`, `tour-media.json`, `features.json` and `assets/` together at the root level. Cloudflare Pages can deploy this as a static site with no build command; set the output directory to `/` or `.` depending on the Cloudflare project configuration.
+
+## Project files
+
+- `index.html` — complete site layout and content
+- `styles.css` — brand styling, responsive layout and interactions styling
+- `script.js` — navigation, filters, media loading, lightbox and booking form
+- `collabs.json` — existing Shared the Stage gallery data
+- `tour-media.json` — tour photo and video entries
+- `features.json` — press clipping and Instagram feature entries
+- `admin.html` / `admin.js` — existing collaborator gallery admin workflow
+- `assets/` — existing images, logo and folders for new tour/press media
