@@ -101,17 +101,48 @@
         </div>
         <div class="tour-subhead">
           <h3>THE TOUR<br><span>PHOTO DUMP.</span></h3>
-          <p>Travel days, green rooms, stage lights and the moments in between. The photo drop is next; for now, the tour footage takes the spotlight.</p>
+          <p>Travel days, green rooms, stage lights and the moments in between. The photo album is the next drop — for now, the tour footage takes the spotlight.</p>
         </div>
         <div class="tour-photo-grid" id="tour-photo-grid" aria-live="polite">
-          <div class="tour-photo-coming"><b>THE PHOTO DROP IS NEXT.</b><span>Tour photographs are being added next. For now, press play on the footage below.</span><small>TOUR DIARY · PHOTO UPDATE COMING</small></div>
+          <div class="tour-photo-coming"><b>THE TOUR PHOTO ALBUM DROPS NEXT.</b><span>No empty frames for now. We are saving this space for the actual tour photographs.</span><small>TOUR DIARY · PHOTO UPDATE COMING TOMORROW</small></div>
         </div>
         <div class="tour-video-row">
           <div class="tour-video-heading"><span class="eyebrow orange">ROLL THE FOOTAGE</span><h3>NOT JUST<br><em>STILL MOMENTS.</em></h3><p>Tour clips, crowd reactions and tiny bits of on-road madness belong here.</p></div>
-          <div class="tour-video-grid" id="tour-video-grid" aria-live="polite">
-            <div class="tour-video-placeholder"><span class="video-play">▶</span><b>TOUR VIDEO SLOT 01</b><small>ADD A YOUTUBE / VIMEO / MP4 LINK</small></div>
-            <div class="tour-video-placeholder"><span class="video-play">▶</span><b>TOUR VIDEO SLOT 02</b><small>ADD A CROWD / BACKSTAGE CLIP</small></div>
-          </div>
+          <div class="tour-video-grid" id="tour-video-grid">
+          <article class="tour-video-card" data-video-card>
+            <div class="tour-video-media">
+              <button class="tour-video-cover" type="button" data-play-video="tour-video-01" aria-label="Play tour clip 1">
+                <img src="assets/images/tour-posters/tour-clip-01.jpg" alt="Mayank in the auditorium before the Baap Baap Hota Hai show" loading="eager">
+                <span class="video-play" aria-hidden="true">▶</span>
+                <span class="video-cover-label">PLAY CLIP 01</span>
+              </button>
+              <video id="tour-video-01" controls playsinline preload="none" poster="assets/images/tour-posters/tour-clip-01.jpg">
+                <source src="assets/videos/tour/baap-baap-hota-hai-tour-clip-01.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+            </div>
+            <div class="tour-video-caption"><b>A MOMENT BEFORE THE SHOW</b><span>BAAP BAAP HOTA HAI · INDIA TOUR</span></div>
+            <p class="tour-video-error" aria-live="polite" hidden>Player couldn't start? <a href="assets/videos/tour/baap-baap-hota-hai-tour-clip-01.mp4" target="_blank" rel="noopener">Open this clip directly ↗</a></p>
+            <a class="tour-video-open" href="assets/videos/tour/baap-baap-hota-hai-tour-clip-01.mp4" target="_blank" rel="noopener">OPEN CLIP SEPARATELY ↗</a>
+          </article>
+
+          <article class="tour-video-card" data-video-card>
+            <div class="tour-video-media">
+              <button class="tour-video-cover" type="button" data-play-video="tour-video-02" aria-label="Play tour clip 2">
+                <img src="assets/images/tour-posters/tour-clip-02.jpg" alt="Mayank facing a room lit up by the audience during the tour" loading="lazy">
+                <span class="video-play" aria-hidden="true">▶</span>
+                <span class="video-cover-label">PLAY CLIP 02</span>
+              </button>
+              <video id="tour-video-02" controls playsinline preload="none" poster="assets/images/tour-posters/tour-clip-02.jpg">
+                <source src="assets/videos/tour/baap-baap-hota-hai-tour-clip-02.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+            </div>
+            <div class="tour-video-caption"><b>A ROOM FULL OF LIGHTS</b><span>BAAP BAAP HOTA HAI · INDIA TOUR</span></div>
+            <p class="tour-video-error" aria-live="polite" hidden>Player couldn't start? <a href="assets/videos/tour/baap-baap-hota-hai-tour-clip-02.mp4" target="_blank" rel="noopener">Open this clip directly ↗</a></p>
+            <a class="tour-video-open" href="assets/videos/tour/baap-baap-hota-hai-tour-clip-02.mp4" target="_blank" rel="noopener">OPEN CLIP SEPARATELY ↗</a>
+          </article>
+        </div>
         </div>
         <div class="tour-footer-note"><span>TOUR DIARY / VOL. 01</span><span>MORE CITIES. MORE STORIES. MORE MATERIAL. ↗</span></div>
       </div>
@@ -127,32 +158,32 @@
         </div>
         <div class="feature-category-head"><span>01 / IN PRINT</span><span>07 NEWSPAPER CLIPPINGS · TAP TO EXPAND</span></div>
         <div class="press-grid" id="press-grid" aria-live="polite">
-          <button class="press-clipping" type="button" data-lightbox-card="true" data-image="assets/images/press/press-shabaash-india-2026-11-29.webp" data-caption="Shabaash India · ठहाकों की यात्रा से इतिहास तक: मयंक वाधवानी ने रचा उदयपुर में नया कॉमेडी अध्याय · 29 November 2026" aria-label="Open newspaper clipping 1: Shabaash India">
-            <span class="clipping-image-wrap"><img src="assets/images/press/press-shabaash-india-2026-11-29.webp" alt="Shabaash India newspaper page dated 29 November 2026 featuring Mayank Wadhwani and the Baap Baap Hota Hai multi-city India tour" loading="lazy"></span>
+          <button class="press-clipping" type="button" data-lightbox-card="true" data-image="assets/images/press/press-shabaash-india-2026-11-29.jpg" data-caption="Shabaash India · ठहाकों की यात्रा से इतिहास तक: मयंक वाधवानी ने रचा उदयपुर में नया कॉमेडी अध्याय · 29 November 2026" aria-label="Open newspaper clipping 1: Shabaash India">
+            <span class="clipping-image-wrap"><img src="assets/images/press/press-shabaash-india-2026-11-29.jpg" alt="Shabaash India newspaper page dated 29 November 2026 featuring Mayank Wadhwani and the Baap Baap Hota Hai multi-city India tour" loading="lazy"></span>
             <span class="clipping-meta"><small class="clipping-number">PRESS FILE / 01</small><b>Shabaash India</b><span class="clipping-headline">ठहाकों की यात्रा से इतिहास तक: मयंक वाधवानी ने रचा उदयपुर में नया कॉमेडी अध्याय</span><small class="clipping-date">29 November 2026</small></span>
           </button>
-          <button class="press-clipping" type="button" data-lightbox-card="true" data-image="assets/images/press/press-tour-history-undated.webp" data-caption="Publication not visible in supplied clipping · मयंक वाधवानी ने रचा इतिहास, देश के कई शहरों में किया स्टैंड-अप कॉमेडी टूर · Date not visible" aria-label="Open newspaper clipping 2: Publication not visible in supplied clipping">
-            <span class="clipping-image-wrap"><img src="assets/images/press/press-tour-history-undated.webp" alt="Newspaper clipping about Mayank Wadhwani completing a stand-up comedy tour across several Indian cities" loading="lazy"></span>
+          <button class="press-clipping" type="button" data-lightbox-card="true" data-image="assets/images/press/press-tour-history-undated.jpg" data-caption="Publication not visible in supplied clipping · मयंक वाधवानी ने रचा इतिहास, देश के कई शहरों में किया स्टैंड-अप कॉमेडी टूर · Date not visible" aria-label="Open newspaper clipping 2: Publication not visible in supplied clipping">
+            <span class="clipping-image-wrap"><img src="assets/images/press/press-tour-history-undated.jpg" alt="Newspaper clipping about Mayank Wadhwani completing a stand-up comedy tour across several Indian cities" loading="lazy"></span>
             <span class="clipping-meta"><small class="clipping-number">PRESS FILE / 02</small><b>Publication not visible in supplied clipping</b><span class="clipping-headline">मयंक वाधवानी ने रचा इतिहास, देश के कई शहरों में किया स्टैंड-अप कॉमेडी टूर</span><small class="clipping-date">Date not visible</small></span>
           </button>
-          <button class="press-clipping" type="button" data-lightbox-card="true" data-image="assets/images/press/press-mahanagar-times-tour-undated.webp" data-caption="Mahanagar Times · उदयपुर के मयंक वाधवानी ने रचा इतिहास, मल्टी-सिटी इंडिया टूर वाले शहर के पहले स्टैंड-अप कॉमेडियन बने · Date not visible" aria-label="Open newspaper clipping 3: Mahanagar Times">
-            <span class="clipping-image-wrap"><img src="assets/images/press/press-mahanagar-times-tour-undated.webp" alt="Mahanagar Times newspaper clipping about Mayank Wadhwani and the Baap Baap Hota Hai multi-city India tour" loading="lazy"></span>
+          <button class="press-clipping" type="button" data-lightbox-card="true" data-image="assets/images/press/press-mahanagar-times-tour-undated.jpg" data-caption="Mahanagar Times · उदयपुर के मयंक वाधवानी ने रचा इतिहास, मल्टी-सिटी इंडिया टूर वाले शहर के पहले स्टैंड-अप कॉमेडियन बने · Date not visible" aria-label="Open newspaper clipping 3: Mahanagar Times">
+            <span class="clipping-image-wrap"><img src="assets/images/press/press-mahanagar-times-tour-undated.jpg" alt="Mahanagar Times newspaper clipping about Mayank Wadhwani and the Baap Baap Hota Hai multi-city India tour" loading="lazy"></span>
             <span class="clipping-meta"><small class="clipping-number">PRESS FILE / 03</small><b>Mahanagar Times</b><span class="clipping-headline">उदयपुर के मयंक वाधवानी ने रचा इतिहास, मल्टी-सिटी इंडिया टूर वाले शहर के पहले स्टैंड-अप कॉमेडियन बने</span><small class="clipping-date">Date not visible</small></span>
           </button>
-          <button class="press-clipping" type="button" data-lightbox-card="true" data-image="assets/images/press/press-dainik-navjyoti-2026-01-15.webp" data-caption="Dainik Navjyoti · Rajsamand · Page 5 · स्टैंड-अप कॉमेडी शो में दर्शकों ने लगाए ठहाके · 15 January 2026" aria-label="Open newspaper clipping 4: Dainik Navjyoti · Rajsamand · Page 5">
-            <span class="clipping-image-wrap"><img src="assets/images/press/press-dainik-navjyoti-2026-01-15.webp" alt="Dainik Navjyoti Rajsamand page 5 dated 15 January 2026 covering a stand-up comedy show" loading="lazy"></span>
+          <button class="press-clipping" type="button" data-lightbox-card="true" data-image="assets/images/press/press-dainik-navjyoti-2026-01-15.jpg" data-caption="Dainik Navjyoti · Rajsamand · Page 5 · स्टैंड-अप कॉमेडी शो में दर्शकों ने लगाए ठहाके · 15 January 2026" aria-label="Open newspaper clipping 4: Dainik Navjyoti · Rajsamand · Page 5">
+            <span class="clipping-image-wrap"><img src="assets/images/press/press-dainik-navjyoti-2026-01-15.jpg" alt="Dainik Navjyoti Rajsamand page 5 dated 15 January 2026 covering a stand-up comedy show" loading="lazy"></span>
             <span class="clipping-meta"><small class="clipping-number">PRESS FILE / 04</small><b>Dainik Navjyoti · Rajsamand · Page 5</b><span class="clipping-headline">स्टैंड-अप कॉमेडी शो में दर्शकों ने लगाए ठहाके</span><small class="clipping-date">15 January 2026</small></span>
           </button>
-          <button class="press-clipping" type="button" data-lightbox-card="true" data-image="assets/images/press/press-nathdwara-show-undated.webp" data-caption="Nathdwara show coverage · नाथद्वारा में गूंजे ठहाके: स्टैंड-अप कॉमेडी शो को मिला जबरदस्त समर्थन · Date and publication not visible" aria-label="Open newspaper clipping 5: Nathdwara show coverage">
-            <span class="clipping-image-wrap"><img src="assets/images/press/press-nathdwara-show-undated.webp" alt="Newspaper clipping about a stand-up comedy show in Nathdwara receiving strong audience support" loading="lazy"></span>
+          <button class="press-clipping" type="button" data-lightbox-card="true" data-image="assets/images/press/press-nathdwara-show-undated.jpg" data-caption="Nathdwara show coverage · नाथद्वारा में गूंजे ठहाके: स्टैंड-अप कॉमेडी शो को मिला जबरदस्त समर्थन · Date and publication not visible" aria-label="Open newspaper clipping 5: Nathdwara show coverage">
+            <span class="clipping-image-wrap"><img src="assets/images/press/press-nathdwara-show-undated.jpg" alt="Newspaper clipping about a stand-up comedy show in Nathdwara receiving strong audience support" loading="lazy"></span>
             <span class="clipping-meta"><small class="clipping-number">PRESS FILE / 05</small><b>Nathdwara show coverage</b><span class="clipping-headline">नाथद्वारा में गूंजे ठहाके: स्टैंड-अप कॉमेडी शो को मिला जबरदस्त समर्थन</span><small class="clipping-date">Date and publication not visible</small></span>
           </button>
-          <button class="press-clipping" type="button" data-lightbox-card="true" data-image="assets/images/press/press-padmavat-media-2025-09-09.webp" data-caption="Padmavat Media · Mumbai · उदयपुर के मयंक वाधवानी ने ‘द लाफस्टोर’ में बिखेरा हास्य का जादू · 9 September 2025" aria-label="Open newspaper clipping 6: Padmavat Media · Mumbai">
-            <span class="clipping-image-wrap"><img src="assets/images/press/press-padmavat-media-2025-09-09.webp" alt="Padmavat Media newspaper feature dated 9 September 2025 about Mayank Wadhwani performing at The Laugh Store" loading="lazy"></span>
+          <button class="press-clipping" type="button" data-lightbox-card="true" data-image="assets/images/press/press-padmavat-media-2025-09-09.jpg" data-caption="Padmavat Media · Mumbai · उदयपुर के मयंक वाधवानी ने ‘द लाफस्टोर’ में बिखेरा हास्य का जादू · 9 September 2025" aria-label="Open newspaper clipping 6: Padmavat Media · Mumbai">
+            <span class="clipping-image-wrap"><img src="assets/images/press/press-padmavat-media-2025-09-09.jpg" alt="Padmavat Media newspaper feature dated 9 September 2025 about Mayank Wadhwani performing at The Laugh Store" loading="lazy"></span>
             <span class="clipping-meta"><small class="clipping-number">PRESS FILE / 06</small><b>Padmavat Media · Mumbai</b><span class="clipping-headline">उदयपुर के मयंक वाधवानी ने ‘द लाफस्टोर’ में बिखेरा हास्य का जादू</span><small class="clipping-date">9 September 2025</small></span>
           </button>
-          <button class="press-clipping" type="button" data-lightbox-card="true" data-image="assets/images/press/press-dainik-bhaskar-2025-09-09.webp" data-caption="Dainik Bhaskar · Udaipur · उदयपुर के मयंक ने द लाफस्टोर में जमाया रंग · 9 September 2025" aria-label="Open newspaper clipping 7: Dainik Bhaskar · Udaipur">
-            <span class="clipping-image-wrap"><img src="assets/images/press/press-dainik-bhaskar-2025-09-09.webp" alt="Dainik Bhaskar Udaipur clipping dated 9 September 2025 about Mayank Wadhwani at The Laugh Store" loading="lazy"></span>
+          <button class="press-clipping" type="button" data-lightbox-card="true" data-image="assets/images/press/press-dainik-bhaskar-2025-09-09.jpg" data-caption="Dainik Bhaskar · Udaipur · उदयपुर के मयंक ने द लाफस्टोर में जमाया रंग · 9 September 2025" aria-label="Open newspaper clipping 7: Dainik Bhaskar · Udaipur">
+            <span class="clipping-image-wrap"><img src="assets/images/press/press-dainik-bhaskar-2025-09-09.jpg" alt="Dainik Bhaskar Udaipur clipping dated 9 September 2025 about Mayank Wadhwani at The Laugh Store" loading="lazy"></span>
             <span class="clipping-meta"><small class="clipping-number">PRESS FILE / 07</small><b>Dainik Bhaskar · Udaipur</b><span class="clipping-headline">उदयपुर के मयंक ने द लाफस्टोर में जमाया रंग</span><small class="clipping-date">9 September 2025</small></span>
           </button>
         </div>

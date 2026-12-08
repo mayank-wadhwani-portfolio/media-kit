@@ -802,3 +802,234 @@ html{scroll-padding-top:92px}
 .tour-video-card{background:#080706}
 .tour-video-card video{width:100%;height:420px;object-fit:contain;background:#050505}
 @media(max-width:760px){.tour-video-card video{height:320px}.tour-photo-coming{padding:20px 17px;min-height:105px}.tour-photo-coming span{font-size:12px}}
+
+
+/* --- Reliability & layout corrections: 09 Dec 2026 --- */
+
+/* The previous left + right offsets made the lower hero sticker stretch into a banner.
+   Anchor it to one side and let its text determine its width. */
+.hero-sticker.sticker-bottom{
+  left:auto!important;
+  right:5%!important;
+  top:auto!important;
+  bottom:20%!important;
+  width:max-content!important;
+  max-width:190px!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:0!important;
+  display:inline-block!important;
+  white-space:normal!important;
+  padding:11px 14px!important;
+  transform:rotate(5deg)!important;
+  line-height:1.4!important;
+}
+.hero-sticker.sticker-top{
+  width:max-content!important;
+  max-width:180px!important;
+  left:5.5%!important;
+  right:auto!important;
+}
+
+/* Bigger, clearer desktop navigation. The mobile drawer keeps its own sizing. */
+@media(min-width:761px){
+  .main-nav{gap:clamp(12px,1.45vw,24px)!important}
+  .main-nav a{font-size:11px!important;letter-spacing:.55px!important;font-weight:600!important}
+  .header-cta{font-size:10.5px!important}
+}
+@media(max-width:1100px) and (min-width:761px){
+  .main-nav{gap:9px!important}
+  .main-nav a{font-size:10px!important;letter-spacing:.25px!important}
+}
+
+/* Newspaper scans are bundled as JPEG for broad, predictable static-host MIME support. */
+.press-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:22px!important;
+  align-items:start!important;
+}
+.press-clipping{
+  padding:10px 10px 0!important;
+  border:1px solid #d6c8b7!important;
+  min-width:0!important;
+  background:#fffaf2!important;
+}
+.clipping-image-wrap{
+  height:clamp(360px,34vw,500px)!important;
+  background:#fffaf2!important;
+  border:1px solid #e6dacb;
+}
+.press-clipping img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:#fffaf2!important;
+}
+.clipping-meta{
+  min-height:145px!important;
+  padding:15px 12px 17px!important;
+}
+@media(max-width:900px){
+  .press-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px!important}
+  .clipping-image-wrap{height:clamp(340px,55vw,470px)!important}
+}
+@media(max-width:520px){
+  .press-grid{grid-template-columns:1fr!important;gap:17px!important}
+  .clipping-image-wrap{height:clamp(390px,112vw,500px)!important}
+}
+
+/* One intentional tour-photo placeholder until the actual album arrives. */
+.tour-photo-grid{
+  display:block!important;
+  max-width:100%!important;
+}
+.tour-photo-coming{
+  width:100%!important;
+  min-height:112px!important;
+  padding:22px 26px!important;
+  border:1px dashed #756252!important;
+  background:linear-gradient(105deg,#27221d,#1a1714)!important;
+}
+
+/* Tour clips use poster-first cards so the media is visible before playback.
+   The native player appears only after the visitor presses play. */
+.tour-video-row{
+  display:block!important;
+  padding-top:76px!important;
+}
+.tour-video-heading{
+  max-width:700px!important;
+}
+.tour-video-heading h3{
+  font-size:clamp(42px,5.4vw,72px)!important;
+  margin:15px 0!important;
+}
+.tour-video-heading p{
+  max-width:520px!important;
+  font-size:14px!important;
+}
+.tour-video-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,360px))!important;
+  justify-content:center!important;
+  gap:26px!important;
+  max-width:820px!important;
+  margin:34px auto 0!important;
+}
+.tour-video-card{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  min-width:0!important;
+  min-height:0!important;
+  padding:0!important;
+  border:1px solid #514438!important;
+  background:#100e0c!important;
+  overflow:hidden!important;
+}
+.tour-video-media{
+  position:relative!important;
+  width:100%!important;
+  aspect-ratio:9/16!important;
+  background:#080706!important;
+  overflow:hidden!important;
+}
+.tour-video-cover{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  padding:0!important;
+  border:0!important;
+  background:#090807!important;
+  cursor:pointer!important;
+  overflow:hidden!important;
+}
+.tour-video-cover[hidden]{display:none!important}
+.tour-video-cover img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  filter:brightness(.76)!important;
+  transition:transform .5s ease,filter .3s ease!important;
+}
+.tour-video-cover:hover img{transform:scale(1.035);filter:brightness(.92)!important}
+.tour-video-cover .video-play{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  display:grid!important;
+  place-items:center!important;
+  width:68px!important;
+  height:68px!important;
+  padding-left:4px!important;
+  border:1px solid var(--orange)!important;
+  border-radius:50%!important;
+  background:rgba(18,17,16,.7)!important;
+  color:var(--yellow)!important;
+  font-size:19px!important;
+}
+.video-cover-label{
+  position:absolute!important;
+  left:16px!important;
+  bottom:16px!important;
+  color:#fff8ef!important;
+  font:9px var(--mono)!important;
+  letter-spacing:1.2px!important;
+}
+.tour-video-media video{
+  display:none;
+  width:100%!important;
+  height:100%!important;
+  aspect-ratio:9/16!important;
+  object-fit:contain!important;
+  background:#050505!important;
+}
+.tour-video-caption{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:6px!important;
+  padding:15px 16px 8px!important;
+}
+.tour-video-caption b{
+  color:var(--paper)!important;
+  font:700 12px var(--display)!important;
+  letter-spacing:.2px!important;
+}
+.tour-video-caption span{
+  color:#ad9f91!important;
+  font:8px var(--mono)!important;
+  letter-spacing:.8px!important;
+}
+.tour-video-open{
+  display:inline-block!important;
+  padding:9px 16px 15px!important;
+  color:var(--orange)!important;
+  font:8px var(--mono)!important;
+  letter-spacing:.8px!important;
+}
+.tour-video-open:hover{color:var(--yellow)!important}
+.tour-video-error{
+  margin:0 16px 8px!important;
+  color:#ffd28b!important;
+  font-size:11px!important;
+  line-height:1.6!important;
+}
+.tour-video-error a{color:var(--yellow)!important;text-decoration:underline!important}
+@media(max-width:760px){
+  .tour-video-row{padding-top:58px!important}
+  .tour-video-grid{
+    grid-template-columns:minmax(0,340px)!important;
+    gap:18px!important;
+    margin-top:24px!important;
+  }
+  .tour-video-heading h3{font-size:42px!important}
+  .tour-video-media{aspect-ratio:9/16!important}
+  .hero-sticker.sticker-bottom{bottom:31%!important;right:5%!important}
+}

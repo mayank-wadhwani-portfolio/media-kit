@@ -25,7 +25,7 @@
   mainNav?.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
 
   // Reveal items only when motion is allowed.
-  const revealItems = document.querySelectorAll(".reveal, .tour-photo-card, .tour-video-placeholder, .press-placeholder, .press-clipping");
+  const revealItems = document.querySelectorAll(".reveal, .tour-photo-card, .tour-photo-coming, .tour-video-card, .press-clipping");
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -126,117 +126,30 @@
   }
   loadCollabsGallery();
 
-  // Tour: real photos/videos are added through tour-media.json.
-  function showTourPhotoSlots(grid) {
-    grid.replaceChildren();
-    const note = document.createElement("div");
-    note.className = "tour-photo-coming";
-    const title = document.createElement("b");
-    title.textContent = "THE PHOTO DROP IS NEXT.";
-    const detail = document.createElement("span");
-    detail.textContent = "Tour photographs are being added next. For now, press play on the footage below.";
-    const meta = document.createElement("small");
-    meta.textContent = "TOUR DIARY · PHOTO UPDATE COMING";
-    note.append(title, detail, meta);
-    grid.append(note);
-  }
-  async function loadTourMedia() {
-    const photos=document.getElementById("tour-photo-grid");
-    const videos=document.getElementById("tour-video-grid");
-    if (!photos || !videos) return;
-    try {
-      const response=await fetch("tour-media.json",{cache:"no-store"});
-      if (!response.ok) throw new Error("Tour media data unavailable");
-      const data=await response.json();
-      photos.replaceChildren();
-      if (Array.isArray(data.photos) && data.photos.length) {
-        data.photos.forEach((item,index)=>{
-          const card=document.createElement("button"); card.type="button"; card.className="tour-photo-card"; card.dataset.lightboxCard="true"; card.dataset.image=item.src; card.dataset.caption=item.caption || item.title || "Tour photograph";
-          const img=document.createElement("img"); img.src=item.src; img.alt=item.alt || item.caption || "Baap Baap Hota Hai India tour"; img.loading="lazy";
-          const label=document.createElement("span"); label.className="tour-photo-caption"; label.textContent=item.label || `TOUR FRAME / ${String(index+1).padStart(2,"0")}`;
-          card.append(img,label); photos.append(card);
-        });
-      } else showTourPhotoSlots(photos);
 
-      videos.replaceChildren();
-      if (Array.isArray(data.videos) && data.videos.length) {
-        data.videos.forEach((item,index)=>{
-          const card=document.createElement("article"); card.className="tour-video-card";
-          if (item.embedUrl) {
-            const frame=document.createElement("iframe"); frame.src=item.embedUrl; frame.title=item.title || `Tour video ${index+1}`; frame.loading="lazy"; frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"; frame.allowFullscreen=true; card.append(frame);
-          } else if (item.src) {
-            const video=document.createElement("video"); video.src=item.src; video.controls=true; video.preload="metadata"; video.playsInline=true; if(item.poster) video.poster=item.poster; card.append(video);
-          }
-          const caption=document.createElement("div"); caption.className="tour-video-caption"; caption.innerHTML=`<b></b><span></span>`; caption.querySelector("b").textContent=item.title || `TOUR CLIP ${String(index+1).padStart(2,"0")}`; caption.querySelector("span").textContent=item.caption || "BAAP BAAP HOTA HAI / INDIA TOUR"; card.append(caption); videos.append(card);
+  // Tour videos: show a JPG poster first, then reveal the native player on click.
+  document.querySelectorAll("[data-play-video]").forEach(button => {
+    button.addEventListener("click", () => {
+      const videoId = button.dataset.playVideo;
+      const video = document.getElementById(videoId);
+      const card = button.closest("[data-video-card]");
+      if (!video || !card) return;
+      button.hidden = true;
+      video.style.display = "block";
+      video.load();
+      const promise = video.play();
+      if (promise && typeof promise.catch === "function") {
+        promise.catch(() => {
+          const fallback = card.querySelector(".tour-video-error");
+          if (fallback) fallback.hidden = false;
         });
-      } else {
-        for(let i=0;i<2;i++) { const slot=document.createElement("div"); slot.className="tour-video-placeholder"; slot.innerHTML=`<span class="video-play">▶</span><b>TOUR VIDEO SLOT 0${i+1}</b><small>ADD A YOUTUBE / VIMEO / MP4 LINK</small>`; videos.append(slot); }
       }
-    } catch(error) {
-      showTourPhotoSlots(photos);
-    }
-  }
-  loadTourMedia();
-
-  // Newspaper-only press wall. Social profile links remain in the site header/footer.
-  function pressPlaceholder(grid) {
-    const note = document.createElement("p");
-    note.className = "press-empty-note";
-    note.textContent = "Newspaper clippings will appear here.";
-    grid.append(note);
-  }
-  async function loadFeatures() {
-    const press = document.getElementById("press-grid");
-    if (!press) return;
-    try {
-      const response = await fetch("features.json", {cache:"no-store"});
-      if (!response.ok) throw new Error("Newspaper clipping list unavailable");
-      const data = await response.json();
-      press.replaceChildren();
-      if (Array.isArray(data.newspaper) && data.newspaper.length) {
-        data.newspaper.forEach((item, index) => {
-          const card = document.createElement("button");
-          card.type = "button";
-          card.className = "press-clipping";
-          card.dataset.lightboxCard = "true";
-          card.dataset.image = item.image;
-          card.dataset.caption = [item.publication, item.headline, item.date].filter(Boolean).join(" · ");
-          card.setAttribute("aria-label", `Open newspaper clipping ${index + 1}: ${item.publication || "Press feature"}`);
-
-          const imageWrap = document.createElement("span");
-          imageWrap.className = "clipping-image-wrap";
-          const img = document.createElement("img");
-          img.src = item.image;
-          img.alt = item.alt || `${item.publication || "Newspaper"} feature about Mayank Wadhwani`;
-          img.loading = "lazy";
-          imageWrap.append(img);
-
-          const caption = document.createElement("span");
-          caption.className = "clipping-meta";
-          const number = document.createElement("small");
-          number.className = "clipping-number";
-          number.textContent = `PRESS FILE / ${String(index + 1).padStart(2, "0")}`;
-          const publication = document.createElement("b");
-          publication.textContent = item.publication || `PRESS FEATURE ${index + 1}`;
-          const headline = document.createElement("span");
-          headline.className = "clipping-headline";
-          headline.textContent = item.headline || "Newspaper feature";
-          const date = document.createElement("small");
-          date.className = "clipping-date";
-          date.textContent = item.date || "";
-          caption.append(number, publication, headline, date);
-          card.append(imageWrap, caption);
-          press.append(card);
-        });
-      } else {
-        pressPlaceholder(press);
-      }
-    } catch (error) {
-      press.replaceChildren();
-      pressPlaceholder(press);
-    }
-  }
-  loadFeatures();
+      video.addEventListener("error", () => {
+        const fallback = card.querySelector(".tour-video-error");
+        if (fallback) fallback.hidden = false;
+      }, {once:true});
+    });
+  });
 
   // Booking enquiry opens WhatsApp with the manager's existing number.
   const bookingForm=document.getElementById("booking-form");
