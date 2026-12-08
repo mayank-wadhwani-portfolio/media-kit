@@ -1,4 +1,53 @@
 {
-  "newspaper": [],
-  "instagram": []
+  "newspaper": [
+    {
+      "image": "assets/images/press/press-shabaash-india-2026-11-29.webp",
+      "publication": "Shabaash India",
+      "headline": "ठहाकों की यात्रा से इतिहास तक: मयंक वाधवानी ने रचा उदयपुर में नया कॉमेडी अध्याय",
+      "date": "29 November 2026",
+      "alt": "Shabaash India newspaper page dated 29 November 2026 featuring Mayank Wadhwani and the Baap Baap Hota Hai multi-city India tour"
+    },
+    {
+      "image": "assets/images/press/press-tour-history-undated.webp",
+      "publication": "Publication not visible in supplied clipping",
+      "headline": "मयंक वाधवानी ने रचा इतिहास, देश के कई शहरों में किया स्टैंड-अप कॉमेडी टूर",
+      "date": "Date not visible",
+      "alt": "Newspaper clipping about Mayank Wadhwani completing a stand-up comedy tour across several Indian cities"
+    },
+    {
+      "image": "assets/images/press/press-mahanagar-times-tour-undated.webp",
+      "publication": "Mahanagar Times",
+      "headline": "उदयपुर के मयंक वाधवानी ने रचा इतिहास, मल्टी-सिटी इंडिया टूर वाले शहर के पहले स्टैंड-अप कॉमेडियन बने",
+      "date": "Date not visible",
+      "alt": "Mahanagar Times newspaper clipping about Mayank Wadhwani and the Baap Baap Hota Hai multi-city India tour"
+    },
+    {
+      "image": "assets/images/press/press-dainik-navjyoti-2026-01-15.webp",
+      "publication": "Dainik Navjyoti · Rajsamand · Page 5",
+      "headline": "स्टैंड-अप कॉमेडी शो में दर्शकों ने लगाए ठहाके",
+      "date": "15 January 2026",
+      "alt": "Dainik Navjyoti Rajsamand page 5 dated 15 January 2026 covering a stand-up comedy show"
+    },
+    {
+      "image": "assets/images/press/press-nathdwara-show-undated.webp",
+      "publication": "Nathdwara show coverage",
+      "headline": "नाथद्वारा में गूंजे ठहाके: स्टैंड-अप कॉमेडी शो को मिला जबरदस्त समर्थन",
+      "date": "Date and publication not visible",
+      "alt": "Newspaper clipping about a stand-up comedy show in Nathdwara receiving strong audience support"
+    },
+    {
+      "image": "assets/images/press/press-padmavat-media-2025-09-09.webp",
+      "publication": "Padmavat Media · Mumbai",
+      "headline": "उदयपुर के मयंक वाधवानी ने ‘द लाफस्टोर’ में बिखेरा हास्य का जादू",
+      "date": "9 September 2025",
+      "alt": "Padmavat Media newspaper feature dated 9 September 2025 about Mayank Wadhwani performing at The Laugh Store"
+    },
+    {
+      "image": "assets/images/press/press-dainik-bhaskar-2025-09-09.webp",
+      "publication": "Dainik Bhaskar · Udaipur",
+      "headline": "उदयपुर के मयंक ने द लाफस्टोर में जमाया रंग",
+      "date": "9 September 2025",
+      "alt": "Dainik Bhaskar Udaipur clipping dated 9 September 2025 about Mayank Wadhwani at The Laugh Store"
+    }
+  ]
 }

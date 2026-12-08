@@ -1,4 +1,17 @@
 {
   "photos": [],
-  "videos": []
+  "videos": [
+    {
+      "title": "A moment before the show",
+      "caption": "BAAP BAAP HOTA HAI · INDIA TOUR",
+      "src": "assets/videos/tour/baap-baap-hota-hai-tour-clip-01.mp4",
+      "poster": "assets/images/tour-posters/tour-clip-01.jpg"
+    },
+    {
+      "title": "A room full of lights",
+      "caption": "BAAP BAAP HOTA HAI · INDIA TOUR",
+      "src": "assets/videos/tour/baap-baap-hota-hai-tour-clip-02.mp4",
+      "poster": "assets/images/tour-posters/tour-clip-02.jpg"
+    }
+  ]
 }

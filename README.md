@@ -1,26 +1,30 @@
-# Mr. Hahakaar — Media Kit Revamp
+# Mr. Hahakaar — Media Kit
 
-This is a static, deployable website package for Mayank Wadhwani / Mr. Hahakaar. It is built from the existing media-kit site and keeps the original brand assets, collaborator credits, photo gallery, performance-video library link, enquiry form, manager WhatsApp and social profile links.
+A static, GitHub / Cloudflare Pages-ready website for Mayank Wadhwani. This bundle contains the complete site at the ZIP root, including its assets and the two tour videos supplied for this upload.
 
-## What's changed
+## This upload includes
 
-- Full-screen photographic opening screen with oversized name, tagline and playful sticker details.
-- New **Tour** chapter for the first-ever India tour, **Baap Baap Hota Hai**, with a dedicated **Udaipur SOLD OUT** highlight.
-- New **Features** chapter for newspaper clippings and Instagram articles/features.
-- Existing sections retained: The comic, Watch, What he does, Stage credits / Shared the Stage, The proof photo gallery, and Booking.
-- Top navigation now includes Tour, Features, The comic, What he does, Stage credits, The proof and Booking.
-- Instagram and YouTube profile URLs are unchanged.
-- Responsive mobile navigation, gallery filters, lightbox, dynamic collaborator cards and WhatsApp enquiry form.
+- Full-screen, image-first opening screen and larger navigation typography.
+- Tour section for the first-ever India tour, **Baap Baap Hota Hai**, including the Udaipur **SOLD OUT** highlight.
+- Two locally hosted MP4 videos in the Tour section, with poster thumbnails and native playback controls.
+- Tour photo area kept intentionally ready for the photo upload planned next. It shows a short “photo drop is next” message instead of empty photo cards.
+- Newspaper-only Features / press wall with the seven supplied newspaper clippings. Instagram article feature cards are removed. Instagram and YouTube profile links remain in the header and footer.
+- Existing sections retained: The comic, What he does, Stage credits / Shared the Stage, The proof photo gallery, Watch and Booking.
+- Existing images, collaborator data, enquiry form, manager WhatsApp and business email.
 
-## Important: media still needed
+## Tour videos included
 
-The Tour and Features areas are designed and ready, but the actual India-tour videos/photos and press material were not included with the request. The package therefore contains clearly marked drop-in slots rather than pretending generic assets are tour footage or press clippings. The Udaipur SOLD OUT highlight uses the existing `mayank-sold-out-room.jpg` image already in the media kit.
+1. `assets/videos/tour/baap-baap-hota-hai-tour-clip-01.mp4` — “A moment before the show” (80 seconds).
+2. `assets/videos/tour/baap-baap-hota-hai-tour-clip-02.mp4` — “A room full of lights” (21 seconds).
 
-### Add tour photos
+Video metadata and local paths are stored in `tour-media.json`. The videos are bundled in the ZIP; the browser plays them directly from the site after deployment.
 
-1. Copy the photographs into `assets/images/tour/`.
-2. Open `tour-media.json`.
-3. Add one object per photo in the `photos` array:
+## Add tour photos later
+
+When the photos are ready:
+
+1. Copy them into `assets/images/tour/`.
+2. Edit `tour-media.json` and add one item per photo in the `photos` array, for example:
 
 ```json
 {
@@ -31,60 +35,30 @@ The Tour and Features areas are designed and ready, but the actual India-tour vi
 }
 ```
 
-### Add tour videos
+The photo grid will automatically replace the temporary note once at least one photo is added. Keep the existing `videos` array intact.
 
-For MP4 files, place them in `assets/videos/tour/` and add:
+## Project files
 
-```json
-{
-  "title": "Udaipur crowd moment",
-  "caption": "BAAP BAAP HOTA HAI · INDIA TOUR",
-  "src": "assets/videos/tour/udaipur-crowd.mp4",
-  "poster": "assets/images/tour/udaipur-crowd-poster.jpg"
-}
-```
+- `index.html` — page layout and content.
+- `styles.css` — visual identity, responsive layout and media styling.
+- `script.js` — navigation, gallery/lightbox, Tour and Features media loading, and booking form.
+- `tour-media.json` — Tour photo and video entries.
+- `features.json` — seven newspaper clippings.
+- `collabs.json` — Shared the Stage gallery.
+- `assets/` — all site images, newspaper clippings, video posters and MP4 files.
+- `admin.html` / `admin.js` — existing collaborator gallery workflow.
 
-For YouTube or Vimeo, provide an **embed URL** rather than a normal watch-page URL:
+## Upload to GitHub (important)
 
-```json
-{
-  "title": "Tour recap",
-  "caption": "BAAP BAAP HOTA HAI · INDIA TOUR",
-  "embedUrl": "https://www.youtube.com/embed/VIDEO_ID"
-}
-```
+**Do not commit this ZIP as a single file.** GitHub Pages / Cloudflare Pages need the website files extracted into the repository.
 
-### Add newspaper clippings
+1. Download and extract this ZIP on your computer.
+2. Open the extracted folder. Its top level should show `index.html`, `styles.css`, `script.js`, `tour-media.json`, `features.json`, `collabs.json` and `assets/`.
+3. Upload the *contents* of that folder to the root of the existing GitHub repository, preserving the `assets/` folder structure. Replace the old site files when GitHub asks.
+4. Commit the changes to the deployment branch (usually `main`).
+5. Cloudflare Pages should redeploy automatically.
 
-1. Put the clipping image in `assets/images/press/`.
-2. Add the clipping to the `newspaper` array in `features.json`:
-
-```json
-{
-  "image": "assets/images/press/publication-clipping.jpg",
-  "publication": "Publication name",
-  "headline": "Exact headline from the clipping",
-  "date": "DD Month YYYY",
-  "alt": "Newspaper feature about Mayank Wadhwani"
-}
-```
-
-### Add Instagram features
-
-1. Put the cover/screenshot in `assets/images/instagram-features/`.
-2. Add an object to the `instagram` array in `features.json`:
-
-```json
-{
-  "image": "assets/images/instagram-features/feature-cover.jpg",
-  "account": "@publication_or_page",
-  "title": "Feature headline or short description",
-  "url": "https://www.instagram.com/p/ORIGINAL_POST_ID/",
-  "alt": "Instagram feature post about Mayank Wadhwani"
-}
-```
-
-Use original post URLs. The site opens Instagram features in a new tab.
+The two MP4s are under GitHub's 25 MB per-file browser-upload limit. Upload both MP4 files together with the rest of the site assets.
 
 ## Existing links retained
 
@@ -92,23 +66,8 @@ Use original post URLs. The site opens Instagram features in a new tab.
 - YouTube: https://www.youtube.com/@Mayank_Wadhwani
 - Business email: business.mayankwadhwani@gmail.com
 - Manager WhatsApp: +91 80790 28032
-- Existing performance-video library: Google Drive folder link from the previous site.
+- Existing performance-video library: the Google Drive folder link already present in the website.
 
 ## Preview locally
 
-Open `index.html` in a browser. For the best test, use a local static server (for example, VS Code Live Server), since the Tour, Features and Shared the Stage sections load their JSON data using `fetch()`.
-
-## Deploy to Cloudflare Pages
-
-Upload the **contents of this folder** to the connected GitHub repository root. Keep `index.html`, `styles.css`, `script.js`, `collabs.json`, `tour-media.json`, `features.json` and `assets/` together at the root level. Cloudflare Pages can deploy this as a static site with no build command; set the output directory to `/` or `.` depending on the Cloudflare project configuration.
-
-## Project files
-
-- `index.html` — complete site layout and content
-- `styles.css` — brand styling, responsive layout and interactions styling
-- `script.js` — navigation, filters, media loading, lightbox and booking form
-- `collabs.json` — existing Shared the Stage gallery data
-- `tour-media.json` — tour photo and video entries
-- `features.json` — press clipping and Instagram feature entries
-- `admin.html` / `admin.js` — existing collaborator gallery admin workflow
-- `assets/` — existing images, logo and folders for new tour/press media
+Use VS Code Live Server or another local static server to preview the site. JSON-powered galleries use `fetch()` and may not load when opening `index.html` directly as a `file://` URL.

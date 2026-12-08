@@ -25,7 +25,7 @@
   mainNav?.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
 
   // Reveal items only when motion is allowed.
-  const revealItems = document.querySelectorAll(".reveal, .tour-photo-card, .tour-video-placeholder, .press-placeholder, .instagram-placeholder");
+  const revealItems = document.querySelectorAll(".reveal, .tour-photo-card, .tour-video-placeholder, .press-placeholder, .press-clipping");
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -127,12 +127,18 @@
   loadCollabsGallery();
 
   // Tour: real photos/videos are added through tour-media.json.
-  function showTourPhotoSlots(grid, count=3) {
-    for (let i=0;i<count;i++) {
-      const slot=document.createElement("div"); slot.className="tour-photo-card tour-photo-placeholder";
-      slot.innerHTML=`<span class="slot-number">0${i+1}</span><b>TOUR PHOTO SLOT</b><small>ADD A TOUR MOMENT</small><span class="slot-plus">+</span>`;
-      grid.append(slot);
-    }
+  function showTourPhotoSlots(grid) {
+    grid.replaceChildren();
+    const note = document.createElement("div");
+    note.className = "tour-photo-coming";
+    const title = document.createElement("b");
+    title.textContent = "THE PHOTO DROP IS NEXT.";
+    const detail = document.createElement("span");
+    detail.textContent = "Tour photographs are being added next. For now, press play on the footage below.";
+    const meta = document.createElement("small");
+    meta.textContent = "TOUR DIARY · PHOTO UPDATE COMING";
+    note.append(title, detail, meta);
+    grid.append(note);
   }
   async function loadTourMedia() {
     const photos=document.getElementById("tour-photo-grid");
@@ -150,7 +156,7 @@
           const label=document.createElement("span"); label.className="tour-photo-caption"; label.textContent=item.label || `TOUR FRAME / ${String(index+1).padStart(2,"0")}`;
           card.append(img,label); photos.append(card);
         });
-      } else showTourPhotoSlots(photos,3);
+      } else showTourPhotoSlots(photos);
 
       videos.replaceChildren();
       if (Array.isArray(data.videos) && data.videos.length) {
@@ -159,7 +165,7 @@
           if (item.embedUrl) {
             const frame=document.createElement("iframe"); frame.src=item.embedUrl; frame.title=item.title || `Tour video ${index+1}`; frame.loading="lazy"; frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"; frame.allowFullscreen=true; card.append(frame);
           } else if (item.src) {
-            const video=document.createElement("video"); video.src=item.src; video.controls=true; video.preload="metadata"; if(item.poster) video.poster=item.poster; card.append(video);
+            const video=document.createElement("video"); video.src=item.src; video.controls=true; video.preload="metadata"; video.playsInline=true; if(item.poster) video.poster=item.poster; card.append(video);
           }
           const caption=document.createElement("div"); caption.className="tour-video-caption"; caption.innerHTML=`<b></b><span></span>`; caption.querySelector("b").textContent=item.title || `TOUR CLIP ${String(index+1).padStart(2,"0")}`; caption.querySelector("span").textContent=item.caption || "BAAP BAAP HOTA HAI / INDIA TOUR"; card.append(caption); videos.append(card);
         });
@@ -167,39 +173,68 @@
         for(let i=0;i<2;i++) { const slot=document.createElement("div"); slot.className="tour-video-placeholder"; slot.innerHTML=`<span class="video-play">▶</span><b>TOUR VIDEO SLOT 0${i+1}</b><small>ADD A YOUTUBE / VIMEO / MP4 LINK</small>`; videos.append(slot); }
       }
     } catch(error) {
-      showTourPhotoSlots(photos,3);
+      showTourPhotoSlots(photos);
     }
   }
   loadTourMedia();
 
-  // Press features: image clippings and linked Instagram posts are maintained in features.json.
+  // Newspaper-only press wall. Social profile links remain in the site header/footer.
   function pressPlaceholder(grid) {
-    const card=document.createElement("article"); card.className="press-placeholder";
-    card.innerHTML='<span class="paper-topline">THE PRESS WALL</span><strong>YOUR<br>CLIPPING<br>GOES HERE.</strong><p>Add the original scan or photograph.</p><span class="paper-caption">PUBLICATION · DATE</span>';
-    grid.append(card);
+    const note = document.createElement("p");
+    note.className = "press-empty-note";
+    note.textContent = "Newspaper clippings will appear here.";
+    grid.append(note);
   }
   async function loadFeatures() {
-    const press=document.getElementById("press-grid"), instagram=document.getElementById("instagram-feature-grid");
-    if(!press || !instagram) return;
+    const press = document.getElementById("press-grid");
+    if (!press) return;
     try {
-      const response=await fetch("features.json",{cache:"no-store"}); if(!response.ok) throw new Error("Feature list unavailable");
-      const data=await response.json();
-      press.replaceChildren(); instagram.replaceChildren();
-      if(Array.isArray(data.newspaper) && data.newspaper.length) data.newspaper.forEach((item,index)=>{
-        const card=document.createElement("button"); card.type="button"; card.className="press-clipping"; card.dataset.lightboxCard="true"; card.dataset.image=item.image; card.dataset.caption=[item.publication,item.date,item.headline].filter(Boolean).join(" · ");
-        const img=document.createElement("img"); img.src=item.image; img.alt=item.alt || `${item.publication || "Newspaper"} feature clipping`; img.loading="lazy";
-        const caption=document.createElement("span"); caption.className="clipping-meta"; caption.innerHTML='<b></b><small></small>'; caption.querySelector("b").textContent=item.publication || `PRESS FEATURE ${index+1}`; caption.querySelector("small").textContent=[item.headline,item.date].filter(Boolean).join(" · "); card.append(img,caption); press.append(card);
-      }); else { pressPlaceholder(press); pressPlaceholder(press); }
-      const addPress=document.createElement("article"); addPress.className="press-add-card"; addPress.innerHTML='<span class="press-add-icon">＋</span><b>MORE PRESS?</b><small>ADD THE NEXT CLIPPING HERE</small>'; press.append(addPress);
+      const response = await fetch("features.json", {cache:"no-store"});
+      if (!response.ok) throw new Error("Newspaper clipping list unavailable");
+      const data = await response.json();
+      press.replaceChildren();
+      if (Array.isArray(data.newspaper) && data.newspaper.length) {
+        data.newspaper.forEach((item, index) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "press-clipping";
+          card.dataset.lightboxCard = "true";
+          card.dataset.image = item.image;
+          card.dataset.caption = [item.publication, item.headline, item.date].filter(Boolean).join(" · ");
+          card.setAttribute("aria-label", `Open newspaper clipping ${index + 1}: ${item.publication || "Press feature"}`);
 
-      if(Array.isArray(data.instagram) && data.instagram.length) data.instagram.forEach((item,index)=>{
-        const card=document.createElement("a"); card.className="instagram-feature-card"; card.href=item.url || "#features"; if(item.url){card.target="_blank";card.rel="noopener noreferrer";}
-        if(item.image){const img=document.createElement("img");img.src=item.image;img.alt=item.alt || item.title || "Instagram feature cover";img.loading="lazy";card.append(img);}
-        const copy=document.createElement("span");copy.className="instagram-card-copy";copy.innerHTML='<small></small><b></b><span>READ THE FEATURE ↗</span>';copy.querySelector("small").textContent=item.account || `INSTAGRAM FEATURE ${index+1}`;copy.querySelector("b").textContent=item.title || "Featured on the feed";card.append(copy);instagram.append(card);
-      }); else {
-        for(let i=0;i<2;i++){const card=document.createElement("article");card.className="instagram-placeholder";card.innerHTML=`<span class="ig-window"><b>◎</b><small>INSTAGRAM FEATURE 0${i+1}</small><strong>FEATURED<br>ON THE FEED.</strong><i>POST COVER GOES HERE</i></span><div><b>ORIGINAL POST LINK</b><small>Add the Instagram article URL to make this card clickable.</small></div>`;instagram.append(card);}
+          const imageWrap = document.createElement("span");
+          imageWrap.className = "clipping-image-wrap";
+          const img = document.createElement("img");
+          img.src = item.image;
+          img.alt = item.alt || `${item.publication || "Newspaper"} feature about Mayank Wadhwani`;
+          img.loading = "lazy";
+          imageWrap.append(img);
+
+          const caption = document.createElement("span");
+          caption.className = "clipping-meta";
+          const number = document.createElement("small");
+          number.className = "clipping-number";
+          number.textContent = `PRESS FILE / ${String(index + 1).padStart(2, "0")}`;
+          const publication = document.createElement("b");
+          publication.textContent = item.publication || `PRESS FEATURE ${index + 1}`;
+          const headline = document.createElement("span");
+          headline.className = "clipping-headline";
+          headline.textContent = item.headline || "Newspaper feature";
+          const date = document.createElement("small");
+          date.className = "clipping-date";
+          date.textContent = item.date || "";
+          caption.append(number, publication, headline, date);
+          card.append(imageWrap, caption);
+          press.append(card);
+        });
+      } else {
+        pressPlaceholder(press);
       }
-    } catch(error) { pressPlaceholder(press); }
+    } catch (error) {
+      press.replaceChildren();
+      pressPlaceholder(press);
+    }
   }
   loadFeatures();
 
