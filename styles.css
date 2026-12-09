@@ -1171,3 +1171,11 @@ html{scroll-padding-top:92px}
   .venue-image{height:clamp(300px,95vw,420px);min-height:300px}
   .venue-card-copy{padding:19px 18px 22px}
 }
+
+
+/* Keep the supplied Baap Baap Hota Hai tour artwork fully visible in the spotlight. */
+.tour-spotlight-image img.tour-poster{
+  object-fit:contain!important;
+  object-position:center!important;
+  background:#121110!important;
+}
