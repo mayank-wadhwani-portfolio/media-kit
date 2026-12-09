@@ -1,7 +1,11 @@
 {
+  "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "media-kit",
+  "main": "./worker.js",
   "compatibility_date": "2026-12-09",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/assets/videos/*"]
   }
 }
