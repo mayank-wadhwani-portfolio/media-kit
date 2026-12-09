@@ -1033,3 +1033,15 @@ html{scroll-padding-top:92px}
   .tour-video-media{aspect-ratio:9/16!important}
   .hero-sticker.sticker-bottom{bottom:31%!important;right:5%!important}
 }
+
+
+/* V5 polish: keep the hero tagline clear and use native video players. */
+.hero-sticker.sticker-bottom{display:none!important}
+.tour-video-grid{grid-template-columns:repeat(2,minmax(0,360px))!important;align-items:start!important}
+.tour-video-media{position:relative!important;width:100%!important;overflow:hidden!important;background:#050505!important}
+.tour-video-media.video-ratio-tall{aspect-ratio:9/16!important}
+.tour-video-media.video-ratio-medium{aspect-ratio:3/4!important}
+.tour-video-media video{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;background:#050505!important;border:0!important}
+.tour-video-error{display:none;color:#ffd28b!important;font-size:11px!important;line-height:1.6!important;padding:0 16px 8px!important}
+.tour-video-error:not([hidden]){display:block!important}
+@media(max-width:760px){.tour-video-grid{grid-template-columns:minmax(0,340px)!important}.tour-video-media.video-ratio-tall{aspect-ratio:9/16!important}.tour-video-media.video-ratio-medium{aspect-ratio:3/4!important}}

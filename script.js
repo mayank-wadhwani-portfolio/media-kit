@@ -127,27 +127,15 @@
   loadCollabsGallery();
 
 
-  // Tour videos: show a JPG poster first, then reveal the native player on click.
-  document.querySelectorAll("[data-play-video]").forEach(button => {
-    button.addEventListener("click", () => {
-      const videoId = button.dataset.playVideo;
-      const video = document.getElementById(videoId);
-      const card = button.closest("[data-video-card]");
-      if (!video || !card) return;
-      button.hidden = true;
-      video.style.display = "block";
-      video.load();
-      const promise = video.play();
-      if (promise && typeof promise.catch === "function") {
-        promise.catch(() => {
-          const fallback = card.querySelector(".tour-video-error");
-          if (fallback) fallback.hidden = false;
-        });
-      }
-      video.addEventListener("error", () => {
-        const fallback = card.querySelector(".tour-video-error");
-        if (fallback) fallback.hidden = false;
-      }, {once:true});
+  // Native players are visible immediately. Show a direct-file fallback if a source is unavailable.
+  document.querySelectorAll(".tour-video-card video").forEach(video => {
+    video.addEventListener("error", () => {
+      const message = video.closest(".tour-video-card")?.querySelector(".tour-video-error");
+      if (message) message.hidden = false;
+    });
+    video.addEventListener("loadedmetadata", () => {
+      const message = video.closest(".tour-video-card")?.querySelector(".tour-video-error");
+      if (message) message.hidden = true;
     });
   });
 

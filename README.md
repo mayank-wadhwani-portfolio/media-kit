@@ -53,3 +53,12 @@ python -m http.server 8000
 ```
 
 Then visit `http://localhost:8000/`.
+
+
+## V5 playback and hero adjustment
+
+- Removed the orange approval sticker from the hero so it no longer covers the tagline. The full-bleed stage image and headline remain.
+- Tour videos now use visible native HTML5 controls instead of a custom JavaScript poster-to-player swap.
+- Both MP4 files are included in `assets/videos/tour/` and use H.264 video with AAC-LC audio.
+- Keep both MP4 files in the GitHub repository at exactly these paths; without the actual MP4 files, the page can show a poster but cannot play a video.
+- If using GitHub's web uploader, upload the entire `assets/videos/tour/` directory and confirm the two `.mp4` files appear in the repository after committing.
