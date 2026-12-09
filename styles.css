@@ -1045,3 +1045,129 @@ html{scroll-padding-top:92px}
 .tour-video-error{display:none;color:#ffd28b!important;font-size:11px!important;line-height:1.6!important;padding:0 16px 8px!important}
 .tour-video-error:not([hidden]){display:block!important}
 @media(max-width:760px){.tour-video-grid{grid-template-columns:minmax(0,340px)!important}.tour-video-media.video-ratio-tall{aspect-ratio:9/16!important}.tour-video-media.video-ratio-medium{aspect-ratio:3/4!important}}
+
+
+/* Big-stage venues section — added below the comic introduction. */
+.venues-section{
+  width:100%;
+  padding:clamp(76px,8vw,112px) clamp(28px,6vw,96px);
+  background:#11100f;
+  color:var(--paper);
+  border-top:1px solid rgba(255,248,237,.12);
+  border-bottom:1px solid rgba(255,248,237,.12);
+}
+.venues-inner{width:min(1240px,100%);margin:0 auto}
+.venues-section .section-index{color:#aaa49b;border-color:rgba(255,248,237,.18)}
+.venues-heading{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(260px,.75fr);
+  gap:clamp(28px,6vw,90px);
+  align-items:end;
+  padding:48px 0 38px;
+}
+.venues-heading .eyebrow{margin:0 0 15px}
+.venues-title{
+  font:700 clamp(42px,6.2vw,82px)/.9 var(--display);
+  letter-spacing:-.085em;
+  margin:0;
+}
+.venues-title em{font-style:normal;color:var(--orange)}
+.venues-intro{
+  max-width:390px;
+  margin:0 0 7px;
+  color:#c8beb2;
+  font-size:clamp(14px,1.2vw,17px);
+  line-height:1.8;
+}
+.venues-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+}
+.venue-card{
+  min-width:0;
+  overflow:hidden;
+  background:#1b1917;
+  border:1px solid rgba(255,248,237,.13);
+}
+.venue-image{
+  position:relative;
+  min-height:320px;
+  height:clamp(320px,35vw,470px);
+  overflow:hidden;
+  background:#211d19;
+}
+.venue-image img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 28%;
+  transition:transform .65s cubic-bezier(.2,.7,.2,1);
+}
+.venue-card:hover .venue-image img{transform:scale(1.025)}
+.venue-image-index{
+  position:absolute;
+  top:17px;
+  left:18px;
+  z-index:2;
+  padding:8px 10px;
+  background:rgba(15,14,13,.78);
+  color:#fff3e5;
+  font:9px var(--mono);
+  letter-spacing:1px;
+}
+.venue-image-placeholder{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:
+    radial-gradient(circle at 50% 45%,rgba(255,90,36,.19),transparent 42%),
+    linear-gradient(145deg,#29231e,#151311 72%);
+  border-bottom:1px solid rgba(255,248,237,.12);
+}
+.venue-placeholder-monogram{
+  font:700 clamp(100px,16vw,190px)/.8 var(--display);
+  letter-spacing:-.12em;
+  color:rgba(255,195,78,.18);
+}
+.venue-placeholder-name{
+  color:var(--paper);
+  font:700 clamp(22px,3vw,36px) var(--display);
+  letter-spacing:.06em;
+}
+.venue-placeholder-note{
+  color:#b8a99a;
+  font:9px var(--mono);
+  letter-spacing:1.5px;
+}
+.venue-card-copy{padding:22px 24px 25px}
+.venue-card-kicker{
+  color:var(--yellow);
+  font:9px var(--mono);
+  letter-spacing:1.35px;
+}
+.venue-card-copy h3{
+  margin:10px 0 8px;
+  color:var(--paper);
+  font:700 clamp(23px,2.7vw,34px)/1 var(--display);
+  letter-spacing:-.045em;
+}
+.venue-card-copy p{
+  margin:0;
+  max-width:440px;
+  color:#bdb2a6;
+  font-size:13px;
+  line-height:1.7;
+}
+@media(max-width:760px){
+  .venues-section{padding:68px 18px 76px}
+  .venues-heading{grid-template-columns:1fr;gap:18px;padding:34px 0 26px}
+  .venues-title{font-size:clamp(39px,11vw,62px)}
+  .venues-intro{font-size:14px}
+  .venues-grid{grid-template-columns:1fr;gap:16px}
+  .venue-image{height:clamp(300px,95vw,420px);min-height:300px}
+  .venue-card-copy{padding:19px 18px 22px}
+}
