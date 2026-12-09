@@ -62,3 +62,26 @@ Then visit `http://localhost:8000/`.
 - Both MP4 files are included in `assets/videos/tour/` and use H.264 video with AAC-LC audio.
 - Keep both MP4 files in the GitHub repository at exactly these paths; without the actual MP4 files, the page can show a poster but cannot play a video.
 - If using GitHub's web uploader, upload the entire `assets/videos/tour/` directory and confirm the two `.mp4` files appear in the repository after committing.
+
+
+## Video playback correction (V6)
+
+- The first tour clip now uses a new cache-busting file path: `assets/videos/tour/baap-baap-hota-hai-tour-clip-01-compat-v2.mp4`.
+- This file is copied from the validated V5 MP4 (H.264 video, AAC-LC audio, fast-start metadata) and verified by a full decode test.
+- The hero's `MR. HAHAKAAR APPROVED` overlay has been removed from the HTML, not just hidden with CSS.
+- Upload the complete extracted folder to the repository root and replace existing files. The new video file must be uploaded in its exact path.
+
+
+## V7 update: video source URL and press metadata
+
+- The first tour video uses a new cache-safe filename: `assets/videos/tour/baap-baap-hota-hai-tour-clip-01-compat.mp4`. The page references this exact path. It is H.264 video with AAC-LC audio.
+- The second tour video remains at `assets/videos/tour/baap-baap-hota-hai-tour-clip-02.mp4`.
+- Press cards only show information actually supplied/visible. Unknown publication or date values are left blank; no “not visible” placeholders are displayed.
+- After uploading, confirm both MP4 files exist at the exact paths above in GitHub. The first video deliberately uses a new filename to avoid a cached earlier file.
+
+
+## First video playback repair (V8)
+
+The first tour video is now provided as `assets/videos/tour/baap-baap-hota-hai-tour-clip-01-faststart-v2.mp4`. The page references this new versioned path. Its MP4 `moov` metadata is at the start of the file (`faststart`) so the browser can read duration and begin playback without needing to seek to the end of the file. The old first-video file is intentionally not referenced.
+
+When uploading, replace `index.html` and upload the complete `assets/` directory, especially the new `assets/videos/tour/baap-baap-hota-hai-tour-clip-01-faststart-v2.mp4` file. A fresh filename avoids a previously cached video at the old URL.
