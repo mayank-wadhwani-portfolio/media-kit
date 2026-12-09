@@ -107,38 +107,31 @@
         </div>
         <div class="tour-video-row">
           <div class="tour-video-heading"><span class="eyebrow orange">ROLL THE FOOTAGE</span><h3>NOT JUST<br><em>STILL MOMENTS.</em></h3><p>Tour clips, crowd reactions and tiny bits of on-road madness belong here.</p></div>
-          <div class="tour-video-grid" id="tour-video-grid" style="grid-template-columns: minmax(0, 1fr); max-width: 640px;">
+          <div class="tour-video-grid" id="tour-video-grid">
           <article class="tour-video-card" data-video-card>
             <div class="tour-video-media video-ratio-tall">
-              <video
-                id="tour-video-01"
-                controls
-                playsinline
-                preload="auto"
-                poster="/assets/images/tour-posters/tour-clip-01.jpg"
-                aria-label="A moment before the show — Baap Baap Hota Hai India tour"
-                style="display: block; width: 100%; height: 100%; object-fit: contain; background: #000;"
-              >
-                <source
-                  src="/assets/videos/tour/baap-baap-hota-hai-tour-clip-01.mp4"
-                  type="video/mp4"
-                >
-                Your browser does not support HTML video.
-                <a href="/assets/videos/tour/baap-baap-hota-hai-tour-clip-01.mp4">Open the video directly.</a>
+              <video id="tour-video-01" controls playsinline preload="metadata" poster="assets/images/tour-posters/tour-clip-01.jpg" aria-label="Tour video 1: a moment before the show">
+                <source src="assets/videos/tour/baap-baap-hota-hai-tour-clip-01-faststart-v2.mp4" type="video/mp4">
+                Your browser does not support HTML video. <a href="assets/videos/tour/baap-baap-hota-hai-tour-clip-01-faststart-v2.mp4">Open the video directly.</a>
               </video>
             </div>
-            <div class="tour-video-caption">
-              <b>A MOMENT BEFORE THE SHOW</b>
-              <span>BAAP BAAP HOTA HAI · INDIA TOUR</span>
-            </div>
-            <p class="tour-video-error" id="tour-video-error-01" aria-live="polite" hidden>
-              The video could not load in the player. Check that the MP4 exists at
-              <code>/assets/videos/tour/baap-baap-hota-hai-tour-clip-01.mp4</code>.
-              <a href="/assets/videos/tour/baap-baap-hota-hai-tour-clip-01.mp4" target="_blank" rel="noopener">Open the video directly ↗</a>
-            </p>
-            <a class="tour-video-open" href="/assets/videos/tour/baap-baap-hota-hai-tour-clip-01.mp4" target="_blank" rel="noopener">OPEN CLIP DIRECTLY ↗</a>
+            <div class="tour-video-caption"><b>A MOMENT BEFORE THE SHOW</b><span>BAAP BAAP HOTA HAI · INDIA TOUR</span></div>
+            <p class="tour-video-error" aria-live="polite" hidden>This clip could not load in the player. <a href="assets/videos/tour/baap-baap-hota-hai-tour-clip-01-faststart-v2.mp4" target="_blank" rel="noopener">Open the video directly ↗</a></p>
+            <a class="tour-video-open" href="assets/videos/tour/baap-baap-hota-hai-tour-clip-01-faststart-v2.mp4" target="_blank" rel="noopener">OPEN CLIP DIRECTLY ↗</a>
           </article>
-          </div>
+
+          <article class="tour-video-card" data-video-card>
+            <div class="tour-video-media video-ratio-medium">
+              <video id="tour-video-02" controls playsinline preload="metadata" poster="assets/images/tour-posters/tour-clip-02.jpg" aria-label="Tour video 2: a room full of lights">
+                <source src="assets/videos/tour/baap-baap-hota-hai-tour-clip-02.mp4" type="video/mp4">
+                Your browser does not support HTML video. <a href="assets/videos/tour/baap-baap-hota-hai-tour-clip-02.mp4">Open the video directly.</a>
+              </video>
+            </div>
+            <div class="tour-video-caption"><b>A ROOM FULL OF LIGHTS</b><span>BAAP BAAP HOTA HAI · INDIA TOUR</span></div>
+            <p class="tour-video-error" aria-live="polite" hidden>This clip could not load in the player. <a href="assets/videos/tour/baap-baap-hota-hai-tour-clip-02.mp4" target="_blank" rel="noopener">Open the video directly ↗</a></p>
+            <a class="tour-video-open" href="assets/videos/tour/baap-baap-hota-hai-tour-clip-02.mp4" target="_blank" rel="noopener">OPEN CLIP DIRECTLY ↗</a>
+          </article>
+        </div>
         </div>
         <div class="tour-footer-note"><span>TOUR DIARY / VOL. 01</span><span>MORE CITIES. MORE STORIES. MORE MATERIAL. ↗</span></div>
       </div>
@@ -377,21 +370,5 @@
     <figure><img src="" alt=""><figcaption></figcaption></figure>
     <button class="lightbox-next" aria-label="Next image">→</button>
   </div>
-
-  <script>
-    (() => {
-      const video = document.getElementById("tour-video-01");
-      const errorMessage = document.getElementById("tour-video-error-01");
-      if (!video || !errorMessage) return;
-
-      video.addEventListener("error", () => {
-        errorMessage.hidden = false;
-      });
-
-      video.addEventListener("loadedmetadata", () => {
-        errorMessage.hidden = true;
-      });
-    })();
-  </script>
 </body>
 </html>
