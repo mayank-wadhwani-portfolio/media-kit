@@ -1,7 +1,7 @@
 // Mr. Hahakaar media kit interactions.
 (() => {
   "use strict";
-  const WHATSAPP_NUMBER = "918079028032";
+  const WHATSAPP_NUMBER = "916367078773";
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
