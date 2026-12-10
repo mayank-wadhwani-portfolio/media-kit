@@ -7,30 +7,14 @@
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  
-  // Play the curtain reveal on every fresh page load; it is not session-gated.
+  // The curtain reveal is CSS-driven; JavaScript only powers the skip controls.
   const stageIntro = document.getElementById("stage-intro");
-  if (stageIntro && !prefersReducedMotion) {
-    stageIntro.hidden = false;
-    stageIntro.setAttribute("aria-hidden", "false");
-    const skipIntro = stageIntro.querySelector(".stage-intro__skip");
-    let introFinished = false;
-    const openCurtains = () => {
-      if (introFinished) return;
-      introFinished = true;
-      stageIntro.classList.add("is-opening");
-      window.setTimeout(() => {
-        stageIntro.classList.add("is-finished");
-        stageIntro.setAttribute("aria-hidden", "true");
-        window.setTimeout(() => { stageIntro.hidden = true; }, 400);
-      }, 1420);
-    };
-    skipIntro?.addEventListener("click", openCurtains, {once:true});
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && !introFinished) openCurtains();
-    }, {once:true});
-    // Hold the title on screen before the curtains begin to part.
-    window.setTimeout(openCurtains, 900);
-  }
+  const skipIntro = stageIntro?.querySelector(".stage-intro__skip");
+  const dismissIntro = () => stageIntro?.classList.add("is-skipped");
+  skipIntro?.addEventListener("click", dismissIntro);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") dismissIntro();
+  });
 
   // Thin page-progress line, updated once per animation frame while scrolling.
   const progressBar = document.getElementById("scroll-progress-bar");
