@@ -6,6 +6,36 @@
   if (year) year.textContent = String(new Date().getFullYear());
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ 
+  // One theatrical curtain reveal per browser tab session; never run for reduced-motion users.
+  const stageIntro = document.getElementById("stage-intro");
+  if (stageIntro && !prefersReducedMotion) {
+    let showIntro = true;
+    try { showIntro = sessionStorage.getItem("mrHahakaarIntroSeen") !== "1"; } catch (_) {}
+    if (showIntro) {
+      stageIntro.hidden = false;
+      stageIntro.setAttribute("aria-hidden", "false");
+      try { sessionStorage.setItem("mrHahakaarIntroSeen", "1"); } catch (_) {}
+      const skipIntro = stageIntro.querySelector(".stage-intro__skip");
+      let introFinished = false;
+      const openCurtains = () => {
+        if (introFinished) return;
+        introFinished = true;
+        stageIntro.classList.add("is-opening");
+        window.setTimeout(() => {
+          stageIntro.classList.add("is-finished");
+          stageIntro.setAttribute("aria-hidden", "true");
+          window.setTimeout(() => { stageIntro.hidden = true; }, 400);
+        }, 1420);
+      };
+      skipIntro?.addEventListener("click", openCurtains, {once:true});
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !introFinished) openCurtains();
+      }, {once:true});
+      window.setTimeout(openCurtains, 420);
+    }
+  }
+
 
   // Thin page-progress line, updated once per animation frame while scrolling.
   const progressBar = document.getElementById("scroll-progress-bar");
