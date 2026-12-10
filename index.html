@@ -17,6 +17,7 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
   <div class="cursor-glow" aria-hidden="true"></div>
   <div class="cursor-dot" aria-hidden="true">✦</div>
   <div class="noise" aria-hidden="true"></div>
@@ -52,7 +53,7 @@
 
   <main>
     <section class="hero hero-fullscreen" aria-labelledby="hero-title">
-      <img class="hero-background" src="assets/images/mayank-hero-stage.jpg" alt="Mayank Wadhwani performing live on stage" fetchpriority="high">
+      <img class="hero-background" data-parallax src="assets/images/mayank-hero-stage.jpg" alt="Mayank Wadhwani performing live on stage" fetchpriority="high">
       <div class="hero-background-shade"></div>
       <div class="hero-fullscreen-inner">
         <div class="hero-topline"><span><i class="live-dot"></i> STAND-UP COMEDIAN · LIVE EVENTS</span><span>UDAIPUR, INDIA ↗</span></div>
@@ -170,6 +171,13 @@
       </div>
     </section>
 
+    <div class="motion-ticker motion-ticker--dark" aria-hidden="true">
+      <div class="motion-ticker-track">
+        <div class="motion-ticker-group"><span>UDAIPUR TO THE COUNTRY</span><b aria-hidden="true">✳</b><span>FIRST-EVER INDIA TOUR</span><b aria-hidden="true">✳</b><span>220+ IN THE HOMETOWN</span><b aria-hidden="true">✳</b><span>SOLD OUT IN UDAIPUR</span></div>
+        <div class="motion-ticker-group" aria-hidden="true"><span>UDAIPUR TO THE COUNTRY</span><b aria-hidden="true">✳</b><span>FIRST-EVER INDIA TOUR</span><b aria-hidden="true">✳</b><span>220+ IN THE HOMETOWN</span><b aria-hidden="true">✳</b><span>SOLD OUT IN UDAIPUR</span></div>
+      </div>
+    </div>
+
     <section class="features-section" id="features">
       <div class="section-shell">
         <div class="section-index reveal"><span>02 / THE PRESS FILES</span><span>WELL, LOOK WHO MADE THE NEWS.</span></div>
@@ -217,7 +225,7 @@
       <div class="section-index reveal"><span>03 / THE COMIC</span><span>LESS BIO. MORE HUMAN.</span></div>
       <div class="about-grid">
         <div class="about-photo reveal">
-          <img src="assets/images/mayank-audience-set.jpg" alt="Mayank Wadhwani performing stand-up comedy on stage" loading="lazy">
+          <img data-parallax src="assets/images/mayank-audience-set.jpg" alt="Mayank Wadhwani performing stand-up comedy on stage" loading="lazy">
           <span class="about-photo-caption">ON STAGE · IN HIS ELEMENT</span>
           <span class="about-photo-sticker">MIC IN HAND.<br>FILTER OFF. ✳</span>
         </div>
@@ -245,7 +253,7 @@
         <div class="venues-grid">
           <article class="venue-card reveal">
             <div class="venue-image">
-              <img src="assets/images/venues/the-habitat-performance.webp" alt="Mayank Wadhwani performing live at The Habitat in Mumbai" loading="lazy">
+              <img src="assets/images/venues/the-habitat-performance.webp" alt="Mayank Wadhwani performing live at The Habitat in Mumbai" loading="lazy" data-parallax>
               <span class="venue-image-index">VENUE FRAME / 01</span>
             </div>
             <div class="venue-card-copy">
@@ -256,7 +264,7 @@
           </article>
           <article class="venue-card reveal">
             <div class="venue-image">
-              <img src="assets/images/venues/the-laugh-store-performance.webp" alt="Mayank performing live at The Laugh Store, with the venue logo visible behind him" loading="lazy">
+              <img src="assets/images/venues/the-laugh-store-performance.webp" alt="Mayank performing live at The Laugh Store, with the venue logo visible behind him" loading="lazy" data-parallax>
               <span class="venue-image-index">VENUE FRAME / 02</span>
             </div>
             <div class="venue-card-copy">
@@ -268,6 +276,13 @@
         </div>
       </div>
     </section>
+
+    <div class="motion-ticker motion-ticker--orange" aria-hidden="true">
+      <div class="motion-ticker-track">
+        <div class="motion-ticker-group"><span>THE HABITAT</span><b aria-hidden="true">✳</b><span>THE LAUGH STORE</span><b aria-hidden="true">✳</b><span>ONE MIC. BIG ROOMS.</span><b aria-hidden="true">✳</b><span>LIVE COMEDY. NO SHORTCUTS.</span></div>
+        <div class="motion-ticker-group" aria-hidden="true"><span>THE HABITAT</span><b aria-hidden="true">✳</b><span>THE LAUGH STORE</span><b aria-hidden="true">✳</b><span>ONE MIC. BIG ROOMS.</span><b aria-hidden="true">✳</b><span>LIVE COMEDY. NO SHORTCUTS.</span></div>
+      </div>
+    </div>
 
     <section class="watch-section" id="watch">
       <div class="section-shell">
@@ -382,6 +397,13 @@
         <div class="collabs-grid" id="collabs-grid" aria-live="polite"><p class="collabs-loading">Loading the people Mayank has shared the stage with…</p></div>
       </div>
     </section>
+
+    <div class="motion-ticker motion-ticker--light" aria-hidden="true">
+      <div class="motion-ticker-track">
+        <div class="motion-ticker-group"><span>OPENING ACT</span><b aria-hidden="true">✳</b><span>KULLU</span><b aria-hidden="true">✳</b><span>JASPREET SINGH</span><b aria-hidden="true">✳</b><span>SHARED THE STAGE</span></div>
+        <div class="motion-ticker-group" aria-hidden="true"><span>OPENING ACT</span><b aria-hidden="true">✳</b><span>KULLU</span><b aria-hidden="true">✳</b><span>JASPREET SINGH</span><b aria-hidden="true">✳</b><span>SHARED THE STAGE</span></div>
+      </div>
+    </div>
 
     <section class="booking-section" id="formats">
       <div class="section-shell booking-inner">
