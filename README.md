@@ -40,7 +40,7 @@ The seven press scans are in `assets/images/press/`. They are JPGs, displayed di
 ## Contact details
 
 - Business email: `business.mayankwadhwani@gmail.com`
-- Manager WhatsApp: `+91 80790 28032`
+- Manager WhatsApp: `+91 63670 78773`
 - Instagram: `https://www.instagram.com/mr.hahakaar/`
 - YouTube: `https://www.youtube.com/@Mayank_Wadhwani`
 
