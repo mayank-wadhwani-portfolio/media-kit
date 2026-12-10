@@ -1305,3 +1305,145 @@ img[data-parallax]{
   .reveal,.reveal.is-visible{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
   img[data-parallax]{transform:none!important;will-change:auto!important}
 }
+
+
+/* Theatrical opening reveal — velvet curtains part to reveal the existing hero.
+.stage-intro{
+  position:fixed;
+  inset:0;
+  z-index:2000;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  isolation:isolate;
+  background:#090809;
+  color:#fff5e8;
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+.stage-intro[hidden]{display:none}
+.stage-intro__backdrop{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(255,111,47,.16),transparent 42%),
+    linear-gradient(180deg,#100c0e,#080708);
+}
+.stage-intro__curtain{
+  position:absolute;
+  top:-2%;
+  bottom:-2%;
+  z-index:2;
+  width:51%;
+  overflow:hidden;
+  background-color:#3c0b12;
+  box-shadow:0 0 55px rgba(0,0,0,.38);
+  transition:transform 1.38s cubic-bezier(.76,0,.24,1);
+  will-change:transform;
+}
+.stage-intro__curtain::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.58),transparent 13%,rgba(255,196,154,.08) 25%,transparent 39%,rgba(0,0,0,.3) 53%,transparent 67%,rgba(255,196,154,.045) 80%,rgba(0,0,0,.48)),
+    linear-gradient(180deg,#651b25 0%,#3c0b12 47%,#1b080c 100%);
+}
+.stage-intro__curtain--left{
+  left:-1%;
+  transform-origin:left center;
+  border-right:1px solid rgba(255,195,117,.45);
+}
+.stage-intro__curtain--right{
+  right:-1%;
+  transform-origin:right center;
+  border-left:1px solid rgba(255,195,117,.45);
+}
+.stage-intro__seam{
+  position:absolute;
+  z-index:3;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:1px;
+  background:rgba(255,207,137,.72);
+  box-shadow:0 0 18px rgba(255,147,68,.36);
+  transition:opacity .28s ease;
+}
+.stage-intro__title{
+  position:relative;
+  z-index:4;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:13px;
+  text-align:center;
+  padding:24px;
+  transition:opacity .35s ease,transform .45s ease;
+}
+.stage-intro__eyebrow,
+.stage-intro__tagline{
+  font:500 10px var(--mono,monospace);
+  letter-spacing:.28em;
+  color:#f6c36f;
+}
+.stage-intro__wordmark{
+  font:800 clamp(30px,5.3vw,76px)/.92 var(--display,"Arial Black",sans-serif);
+  letter-spacing:-.075em;
+  color:#fff4e7;
+  text-shadow:0 5px 28px rgba(0,0,0,.25);
+}
+.stage-intro__wordmark span{
+  display:inline-block;
+  margin-left:9px;
+  color:var(--orange,#ff572d);
+  font-size:.42em;
+  vertical-align:top;
+}
+.stage-intro__tagline{color:rgba(255,245,232,.72)}
+.stage-intro__skip{
+  position:absolute;
+  top:clamp(18px,3vw,36px);
+  right:clamp(18px,3vw,42px);
+  z-index:5;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 13px;
+  border:1px solid rgba(255,245,232,.36);
+  background:rgba(10,8,8,.18);
+  color:#fff5e8;
+  font:500 9px var(--mono,monospace);
+  letter-spacing:.14em;
+  cursor:pointer;
+  transition:background .2s ease,border-color .2s ease;
+}
+.stage-intro__skip:hover{
+  background:rgba(255,87,45,.2);
+  border-color:var(--orange,#ff572d);
+}
+.stage-intro__skip span{color:var(--orange,#ff572d)}
+.stage-intro.is-opening .stage-intro__curtain--left{transform:translateX(-103%)}
+.stage-intro.is-opening .stage-intro__curtain--right{transform:translateX(103%)}
+.stage-intro.is-opening .stage-intro__seam{opacity:0}
+.stage-intro.is-opening .stage-intro__title{
+  opacity:0;
+  transform:translateY(12px) scale(.98);
+}
+.stage-intro.is-finished{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .35s ease,visibility .35s step-end;
+}
+@media(max-width:650px){
+  .stage-intro__curtain{width:52%}
+  .stage-intro__wordmark{font-size:clamp(30px,10vw,52px)}
+  .stage-intro__eyebrow,.stage-intro__tagline{font-size:8px;letter-spacing:.2em}
+  .stage-intro__skip{top:16px;right:14px;padding:9px 10px;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .stage-intro{display:none!important}
+}
