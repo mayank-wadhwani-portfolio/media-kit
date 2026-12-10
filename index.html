@@ -17,6 +17,18 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="stage-intro" id="stage-intro" aria-hidden="true" hidden>
+    <div class="stage-intro__backdrop"></div>
+    <div class="stage-intro__curtain stage-intro__curtain--left"></div>
+    <div class="stage-intro__curtain stage-intro__curtain--right"></div>
+    <div class="stage-intro__seam" aria-hidden="true"></div>
+    <div class="stage-intro__title" aria-label="Mr. Hahakaar. The show starts here.">
+      <span class="stage-intro__eyebrow">PRESENTS</span>
+      <span class="stage-intro__wordmark">MR. HAHAKAAR<span>✦</span></span>
+      <span class="stage-intro__tagline">THE SHOW STARTS HERE.</span>
+    </div>
+    <button class="stage-intro__skip" type="button" aria-label="Skip the opening reveal">SKIP INTRO <span>↗</span></button>
+  </div>
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
   <div class="cursor-glow" aria-hidden="true"></div>
   <div class="cursor-dot" aria-hidden="true">✦</div>
