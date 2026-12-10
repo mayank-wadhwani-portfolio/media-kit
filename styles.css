@@ -1307,11 +1307,11 @@ img[data-parallax]{
 }
 
 
-/* Theatrical opening reveal — velvet curtains part to reveal the existing hero.
+/* CSS-driven theatrical opening: it plays even if JavaScript is delayed. */
 .stage-intro{
   position:fixed;
   inset:0;
-  z-index:2000;
+  z-index:9999;
   display:grid;
   place-items:center;
   overflow:hidden;
@@ -1321,8 +1321,8 @@ img[data-parallax]{
   opacity:1;
   visibility:visible;
   pointer-events:auto;
+  animation:hh-intro-dismiss .42s ease 2.98s forwards;
 }
-.stage-intro[hidden]{display:none}
 .stage-intro__backdrop{
   position:absolute;
   inset:0;
@@ -1340,7 +1340,6 @@ img[data-parallax]{
   overflow:hidden;
   background-color:#3c0b12;
   box-shadow:0 0 55px rgba(0,0,0,.38);
-  transition:transform 1.38s cubic-bezier(.76,0,.24,1);
   will-change:transform;
 }
 .stage-intro__curtain::before{
@@ -1353,13 +1352,13 @@ img[data-parallax]{
 }
 .stage-intro__curtain--left{
   left:-1%;
-  transform-origin:left center;
   border-right:1px solid rgba(255,195,117,.45);
+  animation:hh-curtain-left 1.48s cubic-bezier(.76,0,.24,1) 1.48s forwards;
 }
 .stage-intro__curtain--right{
   right:-1%;
-  transform-origin:right center;
   border-left:1px solid rgba(255,195,117,.45);
+  animation:hh-curtain-right 1.48s cubic-bezier(.76,0,.24,1) 1.48s forwards;
 }
 .stage-intro__seam{
   position:absolute;
@@ -1370,7 +1369,7 @@ img[data-parallax]{
   width:1px;
   background:rgba(255,207,137,.72);
   box-shadow:0 0 18px rgba(255,147,68,.36);
-  transition:opacity .28s ease;
+  animation:hh-intro-seam .3s ease 1.48s forwards;
 }
 .stage-intro__title{
   position:relative;
@@ -1381,7 +1380,7 @@ img[data-parallax]{
   gap:13px;
   text-align:center;
   padding:24px;
-  transition:opacity .35s ease,transform .45s ease;
+  animation:hh-intro-title-out .4s ease 1.48s forwards;
 }
 .stage-intro__eyebrow,
 .stage-intro__tagline{
@@ -1418,32 +1417,29 @@ img[data-parallax]{
   font:500 9px var(--mono,monospace);
   letter-spacing:.14em;
   cursor:pointer;
-  transition:background .2s ease,border-color .2s ease;
-}
-.stage-intro__skip:hover{
-  background:rgba(255,87,45,.2);
-  border-color:var(--orange,#ff572d);
 }
 .stage-intro__skip span{color:var(--orange,#ff572d)}
-.stage-intro.is-opening .stage-intro__curtain--left{transform:translateX(-103%)}
-.stage-intro.is-opening .stage-intro__curtain--right{transform:translateX(103%)}
-.stage-intro.is-opening .stage-intro__seam{opacity:0}
-.stage-intro.is-opening .stage-intro__title{
-  opacity:0;
-  transform:translateY(12px) scale(.98);
-}
-.stage-intro.is-finished{
+.stage-intro.is-skipped{
+  animation:none!important;
   opacity:0;
   visibility:hidden;
   pointer-events:none;
-  transition:opacity .35s ease,visibility .35s step-end;
+  transition:opacity .22s ease,visibility .22s step-end;
 }
+@keyframes hh-curtain-left{to{transform:translateX(-103%)}}
+@keyframes hh-curtain-right{to{transform:translateX(103%)}}
+@keyframes hh-intro-seam{to{opacity:0}}
+@keyframes hh-intro-title-out{to{opacity:0;transform:translateY(10px) scale(.98)}}
+@keyframes hh-intro-dismiss{to{opacity:0;visibility:hidden;pointer-events:none}}
 @media(max-width:650px){
   .stage-intro__curtain{width:52%}
   .stage-intro__wordmark{font-size:clamp(30px,10vw,52px)}
   .stage-intro__eyebrow,.stage-intro__tagline{font-size:8px;letter-spacing:.2em}
   .stage-intro__skip{top:16px;right:14px;padding:9px 10px;font-size:8px}
 }
+/* Reduced-motion users still see the title and closed-curtain frame; no curtain travel. */
 @media(prefers-reduced-motion:reduce){
-  .stage-intro{display:none!important}
+  .stage-intro{animation:hh-intro-dismiss .35s ease 1.85s forwards!important}
+  .stage-intro__curtain--left,.stage-intro__curtain--right,
+  .stage-intro__title,.stage-intro__seam{animation:none!important}
 }
