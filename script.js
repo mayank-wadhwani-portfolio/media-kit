@@ -5,6 +5,27 @@
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Thin page-progress line, updated once per animation frame while scrolling.
+  const progressBar = document.getElementById("scroll-progress-bar");
+  let progressFrame = 0;
+  const updateScrollProgress = () => {
+    if (progressBar) {
+      const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, window.scrollY / scrollable));
+      progressBar.style.transform = `scaleX(${progress})`;
+    }
+    progressFrame = 0;
+  };
+  const queueScrollProgress = () => {
+    if (!progressFrame) progressFrame = window.requestAnimationFrame(updateScrollProgress);
+  };
+  window.addEventListener("scroll", queueScrollProgress, {passive:true});
+  window.addEventListener("resize", queueScrollProgress, {passive:true});
+  window.addEventListener("load", queueScrollProgress, {once:true});
+  updateScrollProgress();
+
   // Mobile navigation
   const menuToggle = document.querySelector(".menu-toggle");
   const mainNav = document.querySelector(".main-nav");
@@ -24,20 +45,49 @@
   });
   mainNav?.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
 
-  // Reveal items only when motion is allowed.
+  // Reveal items only when motion is allowed. Existing reveal classes are reused.
   const revealItems = document.querySelectorAll(".reveal, .tour-photo-card, .tour-photo-coming, .tour-video-card, .press-clipping");
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const observer = new IntersectionObserver(entries => {
+  revealItems.forEach(item => item.classList.add("reveal"));
+  let revealObserver = null;
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+          revealObserver.unobserve(entry.target);
         }
       });
-    }, {threshold:0.08});
-    revealItems.forEach(item => observer.observe(item));
+    }, {threshold:0.08, rootMargin:"0px 0px -4% 0px"});
+    revealItems.forEach(item => revealObserver.observe(item));
   } else {
     revealItems.forEach(item => item.classList.add("is-visible"));
+  }
+  const observeRevealItem = item => {
+    item.classList.add("reveal");
+    if (revealObserver) revealObserver.observe(item);
+    else item.classList.add("is-visible");
+  };
+
+  // Subtle image parallax on the hero, comic portrait and venue photographs.
+  const parallaxItems = [...document.querySelectorAll("[data-parallax]")];
+  if (!prefersReducedMotion && parallaxItems.length) {
+    let parallaxFrame = 0;
+    const updateParallax = () => {
+      const viewportCenter = window.innerHeight * 0.5;
+      parallaxItems.forEach(item => {
+        const rect = item.getBoundingClientRect();
+        if (rect.bottom < -100 || rect.top > window.innerHeight + 100) return;
+        const shift = Math.max(-16, Math.min(16, (rect.top + rect.height * 0.5 - viewportCenter) * -0.035));
+        item.style.setProperty("--parallax-shift", `${shift.toFixed(2)}px`);
+      });
+      parallaxFrame = 0;
+    };
+    const queueParallax = () => {
+      if (!parallaxFrame) parallaxFrame = window.requestAnimationFrame(updateParallax);
+    };
+    window.addEventListener("scroll", queueParallax, {passive:true});
+    window.addEventListener("resize", queueParallax, {passive:true});
+    updateParallax();
   }
 
   // Gallery filtering
@@ -110,7 +160,7 @@
       grid.replaceChildren();
       items.forEach((item, index) => {
         const card = document.createElement("button");
-        card.type = "button"; card.className = "collab-card";
+        card.type = "button"; card.className = "collab-card reveal";
         card.dataset.image = item.image; card.dataset.caption = item.caption || "Shared the stage";
         const img = document.createElement("img"); img.src = item.image; img.alt = item.alt || item.caption || "Mayank Wadhwani at an event"; img.loading = "lazy";
         const overlay = document.createElement("span"); overlay.className = "collab-overlay";
@@ -118,7 +168,7 @@
         const action = document.createElement("span"); action.textContent = "VIEW MOMENT ↗";
         overlay.append(number, action);
         const caption = document.createElement("span"); caption.className = "collab-caption"; caption.textContent = item.caption || "Shared the stage";
-        card.append(img, overlay, caption); grid.append(card);
+        card.append(img, overlay, caption); grid.append(card); observeRevealItem(card);
       });
     } catch (error) {
       grid.innerHTML = '<p class="collabs-loading">The stage-credit gallery could not load. Please refresh shortly.</p>';
